@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block title %}Eye Disease Detection{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="text-center mb-4">Eye Disease Detection</h2>
+
+  <style>
+    /* Hover & active visual affordances for drag/drop area */
+    #drop-zone {
+      transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    #drop-zone:hover {
+      border-color: #0d6efd !important; /* Bootstrap primary */
+      background-color: #fff;
+      box-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+      transform: translateY(-2px);
+    }
+    /* When we programmatically add border-primary on dragover keep stronger cue */
+    #drop-zone.border-primary {
+      box-shadow: 0 0 0 .25rem rgba(13,110,253,.25);
+      background: #ffffff;
+    }
+  </style>
+
+  <!-- Guideline Section -->
+  <div class="card shadow-sm p-4 mb-4">
+    <h4 class="mb-3">📌 Guidelines Before Starting the Test</h4>
+    <ul>
+      <li>📷 Ensure your image is in <strong>JPEG (.jpg, .jpeg)</strong> or <strong>PNG (.png)</strong> format.</li>
+      <li>🔍 The image should be clear and focused on the retina or eye area.</li>
+      <li>💡 Good lighting improves accuracy.</li>
+    </ul>
+
+    <h5 class="mt-4">🩺 Possible Classifications:</h5>
+    <ul>
+      <li>✅ <strong>Normal:</strong> No significant signs of eye disease detected.</li>
+      <li>🩸 <strong>Diabetic Retinopathy:</strong> Damage to retinal blood vessels caused by diabetes, affecting vision.</li>
+      <li>🌫️ <strong>Cataract:</strong> Clouding of the lens inside the eye causing blurred vision.</li>
+      <li>👁️ <strong>Glaucoma:</strong> Eye condition damaging the optic nerve, leading to vision loss if untreated.</li>
+    </ul>
+    <p class="text-muted"><small>These descriptions are for informational purposes only. Always consult an eye specialist for diagnosis.</small></p>
+
+    <!-- Get Started Button -->
+    <div class="text-center mt-4">
+  <button id="get-started-btn" class="btn btn-primary btn-lg" style="color: white; background-color: black; border: 1px solid black;">
+    🚀 Get Started
+  </button>
+</div>
+
+
+  <!-- Upload Form (Hidden by Default) -->
+  <div id="upload-section" class="card shadow-sm p-4 text-center" style="display:none;">
+    <form id="eye-upload-form" method="POST" enctype="multipart/form-data" novalidate>
+      <p class="mb-2"><strong>Upload an eye image for disease detection:</strong></p>
+      <div id="drop-zone" class="border border-2 rounded position-relative mb-3 p-4 bg-light" style="cursor:pointer; border-style:dashed !important;">
+        <div class="text-muted" id="drop-zone-instructions">
+          <span class="d-block fw-semibold mb-1">Drag & Drop Image Here</span>
+          <small>or click to browse (.jpg, .jpeg, .png)</small>
+        </div>
+        <input id="eye-image-input" type="file" name="image" accept=".jpg,.jpeg,.png" class="position-absolute top-0 start-0 w-100 h-100 opacity-0" required>
+      </div>
+      <div class="d-flex gap-2 mb-2">
+        <button id="analyze-btn" type="submit" class="btn btn-dark flex-grow-1">Analyze</button>
+        <button id="clear-btn" type="button" class="btn btn-outline-secondary">Clear</button>
+      </div>
+      <div id="live-preview" class="mt-3" style="display:none;"></div>
+    </form>
+
+    {# Only show standalone preview BEFORE prediction; once prediction exists we'll show the image in the results block #}
+    {% if uploaded_file and not prediction %}
+      <div class="mt-3">
+        <h5>Your Uploaded Image:</h5>
+        <img src="{{ url_for('static', filename=uploaded_file) }}" 
+             class="img-fluid rounded shadow-sm" style="max-width:300px;">
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+
+<!-- Script to control upload, preview, auto-expand & scroll -->
+<script>
+  const getStartedBtn = document.getElementById('get-started-btn');
+  const uploadSection = document.getElementById('upload-section');
+  const imageInput = document.getElementById('eye-image-input');
+  const livePreview = document.getElementById('live-preview');
+  const dropZone = document.getElementById('drop-zone');
+  const clearBtn = document.getElementById('clear-btn');
+
+  function setDropZoneActive(active){
+    dropZone.classList.toggle('border-primary', active);
+    dropZone.classList.toggle('bg-white', active);
+  }
+
+  function handleFiles(files){
+    const file = files && files[0];
+    if(!file) { livePreview.style.display='none'; livePreview.innerHTML=''; return; }
+    if(!/\.(jpe?g|png)$/i.test(file.name)){
+      livePreview.style.display='block';
+      livePreview.innerHTML = '<div class="text-danger">Unsupported file type.</div>';
+      imageInput.value='';
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    livePreview.style.display='block';
+    livePreview.innerHTML = `
+      <div class="d-flex align-items-start gap-3 flex-wrap">
+        <div>
+          <h5 class="mb-2">Preview:</h5>
+          <img src="${url}" class="img-thumbnail shadow-sm" style="max-width:320px;">
+        </div>
+        <div class="small text-muted pt-2">
+          <div><strong>Name:</strong> ${file.name}</div>
+          <div><strong>Size:</strong> ${(file.size/1024).toFixed(1)} KB</div>
+          <div><strong>Type:</strong> ${file.type || 'n/a'}</div>
+        </div>
+      </div>`;
+  }
+
+  // Show section on button click
+  getStartedBtn.addEventListener('click', () => {
+    uploadSection.style.display = 'block';
+    getStartedBtn.style.display = 'none';
+    uploadSection.scrollIntoView({behavior:'smooth'});
+  });
+
+  // Live preview before submission
+  imageInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+  // Drag & drop events
+  ['dragenter','dragover'].forEach(ev => dropZone.addEventListener(ev, (e)=>{e.preventDefault(); e.stopPropagation(); setDropZoneActive(true);}));
+  ['dragleave','drop'].forEach(ev => dropZone.addEventListener(ev, (e)=>{e.preventDefault(); e.stopPropagation(); setDropZoneActive(false);}));
+  dropZone.addEventListener('drop', (e)=>{
+    const dt = e.dataTransfer;
+    if(dt && dt.files) {
+      imageInput.files = dt.files; // assign to input for form submission
+      handleFiles(dt.files);
+    }
+  });
+
+  // Click drop zone to trigger input
+  // Avoid double file dialog: if the original click was on the (transparent) input
+  // the browser will already open the picker; only trigger programmatic click when
+  // clicking other parts of the drop zone.
+  dropZone.addEventListener('click', (e)=> { if (e.target !== imageInput) imageInput.click(); });
+
+  // Clear button
+  clearBtn.addEventListener('click', ()=>{
+    imageInput.value='';
+    livePreview.style.display='none';
+    livePreview.innerHTML='';
+  });
+
+  // Auto-expand if we already have an uploaded file or prediction (page after POST)
+  const hasUploaded = "{{ uploaded_file|default('') }}".length > 0;
+  const hasPrediction = "{{ prediction|default('') }}".length > 0;
+  if (hasUploaded || hasPrediction) {
+    uploadSection.style.display = 'block';
+    getStartedBtn.style.display = 'none';
+  }
+  // Scroll to result after prediction
+  if (hasPrediction) {
+    const resultBlock = document.querySelector('.result');
+    if (resultBlock) {
+      setTimeout(()=>resultBlock.scrollIntoView({behavior:'smooth', block:'start'}), 100);
+    }
+  }
+
+  // Optional: show minimal loading state when form submitted
+  const form = document.getElementById('eye-upload-form');
+  form.addEventListener('submit', () => {
+    const btn = document.getElementById('analyze-btn');
+    btn.disabled = true;
+    const original = btn.textContent;
+    btn.dataset.originalText = original;
+    btn.textContent = 'Analyzing...';
+  });
+</script>
+{% endblock %}

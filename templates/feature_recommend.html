@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/recommend.style.css') }}">
+
+<div class="container-fluid p-0">
+    <header class="p-3 text-center bg-white text-dark">
+        <h1>Eye-Care Chatbot & Clinic Finder</h1>
+    </header>
+    
+    <div class="recommend-container" style="height: 80vh;">
+        <div class="chat-section">
+            <div id="chat-window">
+                <div class="message bot">
+                    <p>Hello! I can help with eye symptoms. How are you feeling today? (Note: I am not a doctor.)</p>
+                </div>
+            </div>
+            <div class="input-area mt-3">
+                <select id="language-select" class="form-select mb-2">
+                    <option value="mr">Marathi (मराठी)</option>
+                    <option value="hi">Hindi (हिंदी)</option>
+                    <option value="en">English</option>
+                </select>
+                <input type="text" id="user-input" class="form-control mb-2" placeholder="Describe your symptoms...">
+                <button onclick="sendMessage()" class="btn btn-primary w-100 mb-2">Send</button>
+            </div>
+            <button id="find-clinics-btn" onclick="getClinics()" class="btn btn-secondary w-100">Find Nearby Clinics Manually</button>
+        </div>
+        
+        <div class="map-section">
+            <div id="map"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/recommend.script.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="container-fluid vh-100">
+  <div class="row h-100">
+    <!-- Left Image -->
+    <div class="col-md-6 d-none d-md-block p-0">
+      <div class="login-image h-100"></div>
+    </div>
+
+    <!-- Right Form -->
+    <div class="col-md-6 d-flex justify-content-center align-items-center">
+      <div class="w-75 p-5 bg-light rounded shadow">
+        <h2 class="mb-4 text-center">Login</h2>
+
+        <!-- Regular Email Login -->
+        <form method="POST">
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" name="email" id="email" class="form-control" placeholder="Enter your email" required>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" name="password" id="password" class="form-control" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+
+        <p class="mt-3 text-center">
+          Don't have an account? <a href="{{ url_for('signup') }}">Signup here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

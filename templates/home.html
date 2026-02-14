@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Carousel -->
+<section class="hero position-relative">
+  <div id="eyeCarousel" class="carousel slide carousel-fade"
+       data-bs-ride="carousel" data-bs-interval="3000" data-bs-pause="false">
+
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#eyeCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#eyeCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#eyeCarousel" data-bs-slide-to="2"></button>
+      <button type="button" data-bs-target="#eyeCarousel" data-bs-slide-to="3"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="{{ url_for('static', filename='images/eye1.jpeg') }}" class="d-block w-100 hero-img" alt="Eye 1">
+        <div class="carousel-caption d-none d-md-block">
+          <h1 class="fw-bold">Advanced Eye Care Technology</h1>
+          <p>Protecting your vision with AI-powered analysis</p>
+          <a href="#features" class="btn btn-dark">Start Your Eye Health Journey</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="{{ url_for('static', filename='images/eye2.jpg') }}" class="d-block w-100 hero-img" alt="Eye 2">
+        <div class="carousel-caption d-none d-md-block">
+          <h1 class="fw-bold">Early Disease Detection</h1>
+          <p>Identify eye conditions before symptoms appear</p>
+          <a href="#features" class="btn btn-dark">Get Free Assessment</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="{{ url_for('static', filename='images/eye3.jpeg') }}" class="d-block w-100 hero-img" alt="Eye 3">
+        <div class="carousel-caption d-none d-md-block">
+          <h1 class="fw-bold">Personalized Eye Health</h1>
+          <p>Tailored recommendations for your unique needs</p>
+          <a href="#features" class="btn btn-dark">Discover Your Plan</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="{{ url_for('static', filename='images/eye4.webp') }}" class="d-block w-100 hero-img" alt="Eye 4">
+        <div class="carousel-caption d-none d-md-block">
+          <h1 class="fw-bold">Comprehensive Vision Analysis</h1>
+          <p>Complete eye health assessment in minutes</p>
+          <a href="#features" class="btn btn-dark">Start Analysis</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#eyeCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#eyeCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+<section class="importance-section py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Why i-Care Matters</h2>
+      <p class="lead">
+        Your eyes are windows to your health. i-Care combines cutting-edge AI technology with medical expertise 
+        to provide comprehensive eye health analysis, early disease detection, and personalized care recommendations.
+      </p>
+    </div>
+
+    <div class="row g-4 text-center">
+      <div class="col-md-3">
+        <div class="feature-box p-4 h-100">
+          <i class="fas fa-shield-alt fa-2x mb-3 text-primary"></i>
+          <h5 class="fw-bold">Preventive Care</h5>
+          <p>Early detection prevents 80% of vision loss cases</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-box p-4 h-100">
+          <i class="fas fa-heartbeat fa-2x mb-3 text-danger"></i>
+          <h5 class="fw-bold">Health Monitoring</h5>
+          <p>Regular eye exams reveal overall health conditions</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-box p-4 h-100">
+          <i class="fas fa-eye fa-2x mb-3 text-success"></i>
+          <h5 class="fw-bold">Vision Protection</h5>
+          <p>Maintain optimal vision throughout your life</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-box p-4 h-100">
+          <i class="fas fa-bolt fa-2x mb-3 text-warning"></i>
+          <h5 class="fw-bold">Quick Analysis</h5>
+          <p>Get comprehensive results in just minutes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Features -->
+<section id="features" class="my-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Comprehensive Eye Care Features</h2>
+      <p class="lead">Experience the future of eye care with AI-powered analysis and tailored recommendations.</p>
+      <p>Our advanced platform combines technology and medical expertise to deliver a full suite of tools for optimal vision health. Whether you are looking to detect early symptoms, monitor eye strain, or receive personalized guidance — we have you covered.</p>
+      <p>We believe prevention is better than cure. That’s why i-Care empowers you with data-driven insights that keep your eyes healthy for life.</p>
+    </div>
+
+    <!-- Eye Disease Detection -->
+    <div class="feature-item d-flex flex-column flex-md-row align-items-center mb-5 slide-left">
+      <div class="col-md-4 text-center p-3">
+        <img src="{{ url_for('static', filename='images/eyedisease.webp') }}" class="img-fluid rounded-circle shadow" style="width: 250px; height: 250px; object-fit: cover;" alt="Eye Disease Detection">
+      </div>
+      <div class="col-md-8 p-3">
+        <h4 class="fw-bold">Eye Disease Detection</h4>
+        <p class="lead">Upload retinal images and detect conditions like Diabetic Retinopathy, Cataract, and Glaucoma instantly.</p>
+        <p>Our AI-powered system delivers highly accurate analyses by comparing your scans to a vast medical database. This enables early detection, reducing the risk of permanent vision loss.</p>
+        <p>With easy-to-understand results and actionable insights, you can discuss your eye health confidently with your optometrist or ophthalmologist.</p>
+        <a href="{{ url_for('detection') if session.get('username') else url_for('login') }}" class="fw-bold text-dark text-decoration-none">Learn more →</a>
+      </div>
+    </div>
+
+    <!-- Color Blindness Test -->
+    <div class="feature-item d-flex flex-column flex-md-row align-items-center mb-5 flex-md-row-reverse slide-right">
+      <div class="col-md-4 text-center p-3">
+        <img src="{{ url_for('static', filename='images/colorblindness.jpg') }}" class="img-fluid rounded-circle shadow" style="width: 250px; height: 250px; object-fit: cover;" alt="Color Blindness Test">
+      </div>
+      <div class="col-md-8 p-3">
+        <h4 class="fw-bold">Color Blindness Test</h4>
+        <p class="lead">Take a quick online Ishihara test to evaluate your color vision.</p>
+        <p>Our interactive platform allows you to check your ability to perceive colors accurately. Results are available instantly, helping identify common vision deficiencies such as red-green color blindness.</p>
+        <p>This test can be particularly useful for career decisions where color perception matters — such as design, electrical work, or aviation.</p>
+        <a href="{{ url_for('colorblind') if session.get('username') else url_for('login') }}" class="fw-bold text-dark text-decoration-none">Learn more →</a>
+      </div>
+    </div>
+
+      <!-- Color Vision Simulator -->
+      <div class="feature-item d-flex flex-column flex-md-row align-items-center mb-5 slide-left">
+        <div class="col-md-4 text-center p-3">
+          <img src="{{ url_for('static', filename='images/eyetech.jpg') }}" class="img-fluid rounded-circle shadow" style="width: 250px; height: 250px; object-fit: cover;" alt="Color Vision Simulator">
+        </div>
+        <div class="col-md-8 p-3">
+          <h4 class="fw-bold">Color Vision Simulator</h4>
+          <p class="lead">Upload any image to see how it appears under protan, deutan, and tritan deficiencies.</p>
+          <p>Great for designers, educators, and accessibility reviews. Adjust severity to approximate partial deficiencies and download blended results for documentation.</p>
+          <a href="{{ url_for('color_feature.simulator') if session.get('username') else url_for('login') }}" class="fw-bold text-dark text-decoration-none">Learn more →</a>
+        </div>
+      </div>
+
+    <!-- Eye Fatigue Analysis -->
+    <div class="feature-item d-flex flex-column flex-md-row align-items-center mb-5 flex-md-row-reverse slide-right">
+      <div class="col-md-4 text-center p-3">
+        <img src="{{ url_for('static', filename='images/eyefatigue.webp') }}" class="img-fluid rounded-circle shadow" style="width: 250px; height: 250px; object-fit: cover;" alt="Eye Fatigue Analysis">
+      </div>
+      <div class="col-md-8 p-3">
+        <h4 class="fw-bold">Eye Fatigue Analysis</h4>
+        <p class="lead">Track your daily screen time habits and detect signs of digital eye strain.</p>
+        <p>Our smart monitoring system evaluates your blinking patterns, screen usage time, and lighting conditions to determine potential strain. The analysis helps identify habits that may cause eye discomfort or fatigue.</p>
+        <p>We then provide tailored recommendations — from ergonomic adjustments to personalized rest reminders — so you can reduce strain and maintain optimal eye health.</p>
+        <a href="{{ url_for('fatigue') if session.get('username') else url_for('login') }}" class="fw-bold text-dark text-decoration-none">Learn more →</a>
+      </div>
+    </div>
+
+    <!-- Personalized Recommendations -->
+    <div class="feature-item d-flex flex-column flex-md-row align-items-center mb-5 slide-left">
+      <div class="col-md-4 text-center p-3">
+        <img src="{{ url_for('static', filename='images/recomm.jpeg') }}" class="img-fluid rounded-circle shadow" style="width: 250px; height: 250px; object-fit: cover;" alt="Personalized Recommendations">
+      </div>
+      <div class="col-md-8 p-3">
+        <h4 class="fw-bold">Personalized Recommendations</h4>
+        <p class="lead">Receive tailored lifestyle and treatment suggestions based on your eye health data.</p>
+        <p>Our AI-driven recommendations consider your unique vision profile, lifestyle habits, and environmental factors. From dietary advice to exercise routines and screen usage adjustments — every suggestion is personalized.</p>
+        <p>This ensures that you not only maintain healthy vision today but also prevent future issues with proactive care.</p>
+        <a href="{{ url_for('recommendations') if session.get('username') else url_for('login') }}" class="fw-bold text-dark text-decoration-none">Learn more →</a>
+      </div>
+    </div>
+
+    <!-- Report Generation
+    <div class="feature-item d-flex flex-column flex-md-row align-items-center mb-5 flex-md-row-reverse slide-right">
+      <div class="col-md-4 text-center p-3">
+        <img src="{{ url_for('static', filename='images/report.jpg') }}" class="img-fluid rounded-circle shadow" style="width: 250px; height: 250px; object-fit: cover;" alt="Report Generation">
+      </div>
+      <div class="col-md-8 p-3">
+        <h4 class="fw-bold">Report Generation</h4>
+        <p class="lead">Get detailed, downloadable reports summarizing your eye test results.</p>
+        <p>Our comprehensive reports present clear charts, health metrics, and trend analyses, allowing you to track progress over time. These reports are designed for easy sharing with your doctor for informed consultations.</p>
+        <p>Stay empowered with precise vision health records that guide your journey toward better eyesight.</p>
+        <a href="{{ url_for('report') if session.get('username') else url_for('login') }}" class="fw-bold text-dark text-decoration-none">Learn more →</a>
+      </div>
+    </div> -->
+
+    <!-- Conclusion -->
+    <div class="text-center mt-5">
+      <p class="fw-bold">At i-Care, we combine advanced technology, medical expertise, and personalized care so you can see the world clearly and confidently.</p>
+      <p>Start your journey toward optimal eye health today.</p>
+      <a href="{{ url_for('login') }}" class="btn btn-dark btn-lg">Start Now</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- KPI Section -->
+<!-- <section class="kpi-section py-5 bg-white">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3">
+        <div class="kpi-card p-4 shadow-sm rounded">
+          <h2 class="fw-bold text-dark">👥 50K+</h2>
+          <p class="mb-0">Active Users</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kpi-card p-4 shadow-sm rounded">
+          <h2 class="fw-bold text-dark">🎯 98%</h2>
+          <p class="mb-0">Accuracy Rate</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kpi-card p-4 shadow-sm rounded">
+          <h2 class="fw-bold text-dark">🌍 45+</h2>
+          <p class="mb-0">Countries</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kpi-card p-4 shadow-sm rounded">
+          <h2 class="fw-bold text-dark">👁️ 1M+</h2>
+          <p class="mb-0">Scans Completed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<!-- Footer -->
+<footer class="footer bg-dark text-white pt-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h3 class="fw-bold">i-Care</h3>
+        <p>Revolutionizing eye care with AI-powered analysis and personalized health insights.</p>
+        <p><i class="fas fa-envelope"></i> support@icare.com</p>
+        <p><i class="fas fa-phone"></i> +91-9876543210</p>
+      </div>
+      <div class="col-md-2 mb-4">
+        <h5>Services</h5>
+        <ul class="list-unstyled">
+          <li><a href="#eye-disease" class="text-white">Eye Disease Detection</a></li>
+          <li><a href="#color-blindness" class="text-white">Color Blindness Test</a></li>
+          <li><a href="#eye-fatigue" class="text-white">Eye Fatigue Analysis</a></li>
+          <li><a href="#personalized recommendations" class="text-white">Personalized Recommendations</a></li>
+          <li><a href="#reports" class="text-white">Reports</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2 mb-4">
+        <h5>Company</h5>
+        <ul class="list-unstyled">
+          <li><a href="#about" class="text-white">About Us</a></li>
+          <li><a href="#research" class="text-white">Our Research</a></li>
+          <li><a href="#careers" class="text-white">Careers</a></li>
+          <li><a href="#press" class="text-white">Press</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2 mb-4">
+        <h5>Support</h5>
+        <ul class="list-unstyled">
+          <li><a href="#help" class="text-white">Help Center</a></li>
+          <li><a href="#privacy" class="text-white">Privacy Policy</a></li>
+          <li><a href="#terms" class="text-white">Terms</a></li>
+          <li><a href="#contact" class="text-white">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2 mb-4">
+        <h5>Stay Updated</h5>
+        <form>
+          <input type="email" class="form-control mb-2" placeholder="Enter your email">
+          <button class="btn btn-outline-light w-100">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <hr class="bg-light">
+    <div class="text-center">
+      <p>&copy; 2025 i-Care. All rights reserved.</p>
+      <p>Designed with ❤️ for better vision health</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Animations -->
+<style>
+  .slide-left, .slide-right {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s ease-out;
+  }
+  .slide-right {
+    transform: translateX(50px);
+  }
+  .slide-left.active, .slide-right.active {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .feature-box {
+  background: #fff;
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  opacity: 1 !important; /* Ensure it's always visible */
+}
+
+.feature-box:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.feature-box i {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.feature-box:hover i {
+  transform: scale(1.2);
+}
+
+.feature-box h5 {
+  transition: color 0.3s ease;
+}
+
+.feature-box:hover h5 {
+  color: #000000ff; /* Bootstrap primary blue */
+}
+
+
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const slideItems = document.querySelectorAll('.slide-left, .slide-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.3 });
+    slideItems.forEach(item => observer.observe(item));
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Eye Disease Result{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <h2 class="text-center mb-4">Eye Disease Detection Result</h2>
+  <div class="card shadow-sm p-4">
+    <div class="row">
+      {% if uploaded_file %}
+      <div class="col-md-5 text-center mb-3 mb-md-0">
+        <h6 class="fw-semibold">Uploaded Image</h6>
+        <img src="{{ url_for('static', filename=uploaded_file) }}" class="img-fluid rounded shadow-sm" style="max-height:360px; object-fit:contain;">
+      </div>
+      <div class="col-md-7">
+      {% else %}
+      <div class="col-12">
+      {% endif %}
+        <h5 class="mb-3">🔍 Prediction</h5>
+        <p class="lead mb-2"><strong>{{ prediction }}</strong></p>
+        {% if disease_description %}
+        <div class="mb-3">{{ disease_description|safe }}</div>
+        {% endif %}
+        <p class="text-muted small mb-4">This tool is for <strong>screening purposes only</strong>. Please consult an eye specialist for proper evaluation.</p>
+        <a href="{{ url_for('detection') }}" class="btn btn-outline-primary">Analyze Another Image</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

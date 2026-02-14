@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="py-5 bg-light text-center">
+  <div class="container">
+    <h1 class="display-4 fw-bold">About I-Care</h1>
+    <p class="lead text-muted">
+      A platform built to make eye health screening simple, accessible, and proactive.
+    </p>
+  </div>
+</section>
+
+<!-- About Content -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center justify-content-center">
+      <!-- Text Column -->
+      <div class="col-lg-7">
+        <p class="fs-5 text-muted mb-4">
+          Eye health is often neglected until major problems arise. Millions of people around 
+          the world suffer from preventable blindness or vision issues simply because 
+          early detection wasn’t available or affordable. 
+        </p>
+
+        <p class="fs-5 text-muted mb-4">
+          <strong>I-Care</strong> was created with a mission: to bring cutting-edge 
+          technology into everyday life so that anyone, anywhere, can keep track of 
+          their vision. Whether you are a student spending hours on digital screens, 
+          a professional facing eye strain from long workdays, or an elderly individual 
+          at risk of age-related conditions, I-Care provides you with a simple way 
+          to check your eyes regularly.
+        </p>
+
+        <p class="fs-5 text-muted mb-4">
+          By combining artificial intelligence with a user-friendly interface, I-Care 
+          helps people understand their eye health in minutes. Instead of waiting for 
+          symptoms to worsen, users can identify potential risks early and take 
+          proactive steps like visiting a specialist, adjusting lifestyle habits, 
+          or following preventive care tips. 
+        </p>
+
+        <p class="fs-5 text-muted mb-4">
+          Our vision goes beyond technology — it’s about <em>empowerment</em>. We believe 
+          that accessible health tools can transform communities by spreading awareness 
+          and reducing the burden of preventable blindness. With I-Care, you’re not just 
+          checking your eyes; you’re taking control of your future.
+        </p>
+      </div>
+
+      <!-- Image Column -->
+      <div class="col-lg-5 text-center mb-4 mb-lg-0">
+        <img src="{{ url_for('static', filename='images/abtus.webp') }}" 
+             class="img-fluid rounded shadow-lg" 
+             alt="About I-Care"
+             style="max-height: 420px; object-fit: cover;">
+      </div>
+    </div>
+
+    <!-- Disclaimer Below -->
+    <div class="row mt-5">
+      <div class="col-lg-10 mx-auto">
+        <div class="alert alert-warning text-center shadow-sm" role="alert">
+          ⚠️ <strong>Disclaimer:</strong> I-Care is an awareness and screening tool, 
+          not a replacement for professional medical diagnosis or treatment. 
+          Always consult a certified eye care specialist for medical concerns.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

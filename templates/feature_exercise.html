@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eye Exercise Trainer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👁️ AI Eye Exercise Trainer</h1>
+            <p class="subtitle">Strengthen your eyes with guided exercises tracked in real-time</p>
+        </header>
+
+        <main>
+            <section class="info-banner">
+                <h2>Why Eye Exercises?</h2>
+                <p>Regular eye exercises help reduce digital eye strain, improve focus, and maintain healthy vision. Our AI-powered trainer tracks your movements to ensure proper form and effectiveness.</p>
+            </section>
+
+            <section class="exercises-grid" id="exercisesGrid">
+                <div class="loading">Loading exercises...</div>
+            </section>
+        </main>
+
+        <footer>
+            <p>⚠️ Note: This is not medical advice. Consult an eye care professional for vision concerns.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Fetch and display exercises
+        async function loadExercises() {
+            try {
+                const response = await fetch('/api/exercises');
+                const exercises = await response.json();
+                
+                const grid = document.getElementById('exercisesGrid');
+                grid.innerHTML = '';
+                
+                exercises.forEach(exercise => {
+                    const card = createExerciseCard(exercise);
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading exercises:', error);
+                document.getElementById('exercisesGrid').innerHTML = 
+                    '<div class="error">Failed to load exercises. Please refresh.</div>';
+            }
+        }
+
+        function createExerciseCard(exercise) {
+            const card = document.createElement('div');
+            card.className = 'exercise-card';
+            
+            const icon = getExerciseIcon(exercise.id);
+            
+            card.innerHTML = `
+                <div class="exercise-icon">${icon}</div>
+                <h3>${exercise.name}</h3>
+                <p class="exercise-description">${exercise.description}</p>
+                <div class="exercise-meta">
+                    <span class="badge">Target: ${exercise.target_reps} reps</span>
+                    <span class="badge">${exercise.duration}s</span>
+                </div>
+                <button class="btn btn-primary" onclick="selectExercise('${exercise.id}')">
+                    Start Exercise
+                </button>
+            `;
+            
+            return card;
+        }
+
+        function getExerciseIcon(exerciseId) {
+            const icons = {
+                'blink': '👁️',
+                'rotation': '🔄',
+                'left_right': '↔️',
+                'up_down': '↕️',
+                'near_far': '🔍',
+                'palming': '🙌'
+            };
+            return icons[exerciseId] || '👁️';
+        }
+
+        function selectExercise(exerciseId) {
+            window.location.href = `/exercise?id=${exerciseId}`;
+        }
+
+        // Load exercises on page load
+        document.addEventListener('DOMContentLoaded', loadExercises);
+    </script>
+</body>
+</html>

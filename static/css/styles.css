@@ -1,0 +1,359 @@
+/* General */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #ffffffff;
+  color: #000; /* default text color */
+  margin: 0;
+  padding: 0;
+}
+
+/* Hero Section */
+.hero {
+  margin: 0;
+  max-width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+}
+.hero-img {
+  height: 90vh; /* Full screen height */
+  object-fit: cover;
+}
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+  z-index: 10;
+}
+.hero-text h1 {
+  font-size: 4rem;
+}
+
+/* Feature Rectangular Cards */
+.feature-rect {
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+  background-color: #ffffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-height: 250px;
+}
+.feature-rect:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+.feature-rect img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.feature-text h5 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+.feature-text p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+.feature-link {
+  color: #0d6efd;
+  font-weight: 600;
+  text-decoration: none;
+}
+.feature-link:hover {
+  text-decoration: underline;
+}
+
+/* Why I-Care Cards */
+.why-card { 
+  background-color: #f8f9fa; 
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+.why-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+.why-card h5 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+.why-card p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* About Section */
+.about-us {
+  color: #000;
+}
+.about-us img {
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer */
+footer hr {
+  opacity: 0.3;
+}
+
+/* Navbar Logo */
+.navbar-logo {
+  height: 50px;
+  width: auto;
+  border-radius: 50%;
+}
+
+/* Full-height left images */
+.login-image, .signup-image {
+  background-image: url('../images/doctor.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Slightly transparent form background */
+.bg-light {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Profile Circle */
+.profile-circle {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background-color: #000000ff;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Flash Messages */
+.flash-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.flash-message {
+  padding: 10px 20px;
+  border-radius: 8px;
+  min-width: 200px;
+  max-width: 300px;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  opacity: 0.95;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.flash-success { background-color: #28a745; }
+.flash-danger { background-color: #dc3545; }
+.flash-info { background-color: #0d6efd; } 
+.flash-warning { background-color: #ffc107; color: black; }
+
+/* Responsive */
+@media (max-width: 767px) {
+  .hero-img {
+    height: 60vh;
+  }
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+  .feature-rect {
+    flex-direction: column !important;
+    max-height: none;
+  }
+  .feature-rect img {
+    margin-bottom: 15px;
+    height: auto;
+  }
+  .feature-text {
+    text-align: center !important;
+  }
+  .why-card {
+    text-align: center;
+  }
+}
+
+/* Quiz Image */
+.quiz-img {
+  border-radius: 15px;
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* Layout */
+.quiz-body {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: flex-start;
+}
+.left-side {
+  flex: 1;
+  min-width: 300px;
+}
+.image-container {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* Options Card */
+.options-card {
+  background: #f8f9fa;
+  border-radius: 15px;
+  padding: 20px;
+}
+#optionsContainer .btn {
+  font-size: 1.1rem;
+  padding: 12px;
+  font-weight: 500;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+#optionsContainer .btn:hover {
+  transform: scale(1.05);
+}
+#optionsContainer .btn-primary {
+  background-color: #000;
+  color: #fff;
+  border: none;
+}
+#optionsContainer .btn-outline-primary {
+  background-color: #fff;
+  color: #000;
+  border: 2px solid #000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .quiz-body {
+    flex-direction: column;
+    align-items: center;
+  }
+  .left-side, .image-container {
+    width: 100%;
+  }
+}
+
+#theme-toggle {
+  border: none !important;
+  background-color: #ffffffff; 
+  color: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 1.2rem;
+}
+#theme-toggle:hover {
+  background-color: #000000ff;
+  color: white;
+}
+/* ============================
+   DARK MODE
+============================ */
+
+/* General */
+body.dark-mode {
+  background-color: #121212 !important;
+  color: #e0e0e0 !important;
+}
+
+/* Navbar */
+body.dark-mode .navbar {
+  background-color: #1f1f1f !important;
+}
+body.dark-mode .navbar .nav-link,
+body.dark-mode .navbar-brand {
+  color: #e0e0e0 !important;
+}
+body.dark-mode .nav-link:hover {
+  color: #ffffff !important;
+}
+
+/* Mega Menu */
+body.dark-mode .mega-menu {
+  background: #1f1f1f !important;
+}
+body.dark-mode .mega-menu .dropdown-item {
+  background: #2a2a2a !important;
+  color: #e0e0e0 !important;
+}
+body.dark-mode .mega-menu .dropdown-item:hover {
+  background: #333 !important;
+}
+
+/* Links */
+body.dark-mode a {
+  color: #80bdff !important;
+}
+body.dark-mode a:hover {
+  color: #a0d2ff !important;
+}
+
+/* Hero Section */
+body.dark-mode .hero-text h1,
+body.dark-mode .hero-text p {
+  color: #ffffff !important;
+}
+
+/* Cards & Features */
+body.dark-mode .feature-rect,
+body.dark-mode .why-card,
+body.dark-mode .options-card {
+  background: #1f1f1f !important;
+  color: #e0e0e0 !important;
+}
+
+/* Buttons */
+body.dark-mode .btn,
+body.dark-mode .btn-outline-primary {
+  background-color: #333 !important;
+  color: #fff !important;
+  border-color: #444 !important;
+}
+body.dark-mode .btn-outline-primary:hover {
+  background-color: #555 !important;
+}
+
+/* Inputs & Forms */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background: #2a2a2a !important;
+  color: #e0e0e0 !important;
+  border: 1px solid #444 !important;
+}
+body.dark-mode ::placeholder {
+  color: #bbb !important;
+}
+
+/* Footer */
+body.dark-mode footer {
+  background-color: #1f1f1f !important;
+  color: #e0e0e0 !important;
+}
+
+/* Miscellaneous */
+body.dark-mode .toast {
+  background-color: #333 !important;
+  color: #fff !important;
+}

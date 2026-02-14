@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% block title %}Color Blindness Test{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+  <!-- Instructions -->
+  <div id="instructions" class="text-center p-4 border rounded bg-light">
+    <h2>Color Blindness Test</h2>
+    <ul class="text-start mt-3">
+      <li>Sit in a well-lit environment with natural light.</li>
+      <li>Do not use screen color filters or glasses that enhance colors.</li>
+      <li>Keep your screen brightness at a moderate level.</li>
+      <li>Answer each question honestly for accurate severity detection.</li>
+      <li>This is a screening tool, not a medical diagnosis.</li>
+    </ul>
+    <button id="startQuiz" class="btn btn-dark mt-3">Start Test</button>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quizContainer" class="d-none">
+    <h2 class="text-center mb-4">Color Blindness Test</h2>
+
+    <div class="quiz-body d-flex flex-wrap gap-4">
+      <div class="left-side flex-1">
+        <div class="options-card p-3 border rounded bg-light shadow-sm">
+          <h5 class="mb-3 text-center">Type the number you see</h5>
+          <div class="mb-3">
+            <input id="answerInput" type="text" class="form-control form-control-lg" placeholder="Enter number (e.g. 12)" autocomplete="off" />
+            <div class="form-text">If you cannot see a number, leave blank or type 0.</div>
+          </div>
+          <div class="quiz-controls d-flex justify-content-between mt-4">
+            <button id="backBtn" class="btn btn-secondary">Back</button>
+            <button id="nextBtn" class="btn btn-dark">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="image-container flex-1 text-center">
+        <p class="mb-2">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></p>
+        <img id="quizImage" src="" alt="Quiz Image" class="rounded shadow-sm quiz-img">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Result -->
+  <div id="resultContainer" class="d-none mt-4 p-4 border rounded bg-light">
+    <h3>Quiz Completed!</h3>
+    <p>Your Score: <span id="scoreText"></span> / <span id="totalQuestionsResult"></span></p>
+    <p>Detected Type: <strong id="typeText">--</strong></p>
+    <p>Severity: <span id="severityText"></span></p>
+    <div id="probsContainer" class="mt-3 d-none">
+      <!-- <h6>Class Probabilities</h6>
+      <table class="table table-sm table-bordered w-auto">
+        <thead><tr><th>Type</th><th>Probability</th></tr></thead>
+        <tbody id="probsTable"></tbody>
+      </table> -->
+    </div>
+
+    <!-- Previous attempts table removed as requested -->
+
+    <button id="restartQuiz" class="btn btn-dark mt-3">Retake Quiz</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  // Elements
+  const startBtn = document.getElementById("startQuiz");
+  const instructions = document.getElementById("instructions");
+  const quizContainer = document.getElementById("quizContainer");
+  const quizImage = document.getElementById("quizImage");
+  const answerInput = document.getElementById("answerInput");
+  const backBtn = document.getElementById("backBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const resultContainer = document.getElementById("resultContainer");
+  const scoreText = document.getElementById("scoreText");
+  const severityText = document.getElementById("severityText");
+  const scoreTextEl = scoreText; // alias for clarity
+  const typeText = document.getElementById("typeText");
+  // const probsContainer = document.getElementById("probsContainer");
+  // const probsTable = document.getElementById("probsTable");
+  const totalQuestionsResult = document.getElementById("totalQuestionsResult");
+  const restartQuiz = document.getElementById("restartQuiz");
+  // attempts table removed
+  const currentQuestionEl = document.getElementById("currentQuestion");
+  const totalQuestionsEl = document.getElementById("totalQuestions");
+
+  let quizQuestions = [];
+  let currentIndex = 0;
+  let userAnswers = [];
+  let currentSessionId = '';
+
+  const shuffleArray = arr => arr.sort(() => Math.random() - 0.5);
+
+    const loadQuestion = async (idx) => {
+    currentIndex = idx;
+    const q = quizQuestions[idx];
+    currentQuestionEl.textContent = idx + 1;
+
+    // Request a generated plate for this question
+    try {
+      const resp = await fetch('/color/next-plate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plate_id: idx, type_idx: q.type_idx, numeral: q.correct, style: 'ishihara' })
+      });
+      const data = await resp.json();
+      if(data.path){ quizImage.src = data.path + '?t=' + Date.now(); }
+    } catch (e) {
+      console.warn('Plate generation failed', e);
+    }
+
+    // Pre-fill if user navigated back
+    answerInput.value = userAnswers[idx] ?? "";
+    answerInput.focus();
+    backBtn.disabled = idx === 0;
+    nextBtn.disabled = false; // allow moving forward even if blank (blank interpreted as incorrect)
+  };
+
+  const showResult = async () => {
+    quizContainer.classList.add("d-none");
+    resultContainer.classList.remove("d-none");
+
+    let score = quizQuestions.reduce((acc,q,i) => acc + (userAnswers[i]===q.correct?1:0),0);
+    scoreText.textContent = score;
+    totalQuestionsResult.textContent = quizQuestions.length;
+    severityText.textContent = 'Computing...';
+
+    // Build response objects for backend model inference
+    const responsesPayload = quizQuestions.map((q,i)=>({
+      numeral: q.correct,
+      expected: q.correct,
+      answer: userAnswers[i] ?? '',
+      type_idx: q.type_idx,
+      is_correct: (userAnswers[i]||'') === q.correct
+    }));
+
+  let modelLabel='';
+  let modelSeverity='';
+  typeText.textContent = '--';
+  // probsContainer.classList.add('d-none');
+  // probsTable.innerHTML = '';
+    try {
+      const r = await fetch('/color/predict-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'lr', responses: responsesPayload, allow_overrides: true })
+      });
+      const data = await r.json();
+      if(data && data.status){
+        modelLabel = data.label || '';
+        modelSeverity = data.severity || '';
+        typeText.textContent = modelLabel || 'Unknown';
+        severityText.textContent = modelSeverity ? `${modelSeverity}` : 'Unknown';
+        /*
+        if(Array.isArray(data.probs) && data.probs.length){
+          probsContainer.classList.remove('d-none');
+          probsTable.innerHTML = data.probs
+            .sort((a,b)=>b.prob - a.prob)
+            .map(p=>`<tr><td>${p.label}</td><td>${(p.prob*100).toFixed(1)}%</td></tr>`)
+            .join('');
+        }
+        */
+        // Persist backend result
+        try {
+          await fetch('/color/append-result', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              session_id: currentSessionId,
+              label: modelLabel,
+              probs: data.probs || [],
+              total: quizQuestions.length
+            })
+          });
+        } catch(_e){}
+        // Persist individual responses
+        try {
+          const rows = responsesPayload.map(rp => `${rp.numeral},${rp.type_idx},${rp.answer}`);
+            await fetch('/color/append-responses', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ rows, session_id: currentSessionId })
+            });
+        } catch(_e){}
+      } else {
+  typeText.textContent = 'Unavailable';
+  severityText.textContent = 'Result unavailable';
+      }
+    } catch (e){
+      console.warn('Prediction failed', e);
+  typeText.textContent = 'Error';
+  severityText.textContent = 'Prediction error';
+    }
+
+    // Removed persistence & display of previous attempts
+  };
+
+  startBtn.addEventListener("click", async () => {
+    // Reset/get a fresh session id for this attempt
+    try {
+      const r = await fetch('/color/new-session', { method: 'POST' });
+      const d = await r.json();
+      currentSessionId = d && d.session_id ? String(d.session_id) : '';
+    } catch(_e){ currentSessionId = ''; }
+    // Attempt to use a manifest (future compatibility). Fallback to base list.
+    let base = ["12","8","6","29","57","5","3","15","74","26"];
+    try {
+      const m = await fetch('/static/color/plates_manifest.json');
+      if (m.ok) {
+        const manifest = await m.json();
+        if (Array.isArray(manifest.plates)) {
+          const nums = manifest.plates.map(p=>String(p.numeral)).filter(Boolean);
+          if (nums.length >= 6) base = nums;
+        }
+      }
+    } catch(e){ /* silent fallback */ }
+    quizQuestions = shuffleArray(base).slice(0,10).map((num,i)=>({
+      correct: num,
+      type_idx: i % 4
+    }));
+    totalQuestionsEl.textContent = quizQuestions.length;
+    userAnswers = [];
+    instructions.classList.add("d-none");
+    quizContainer.classList.remove("d-none");
+    loadQuestion(0);
+  });
+
+  nextBtn.addEventListener("click", ()=> {
+    // Record typed answer (trim spaces). Blank -> treat as '0' placeholder but store empty string for analytics
+    const val = answerInput.value.trim();
+    userAnswers[currentIndex] = val === '' ? '' : val;
+    if(currentIndex<quizQuestions.length-1) {
+      loadQuestion(currentIndex+1);
+    } else {
+      showResult();
+    }
+  });
+
+  answerInput?.addEventListener('keydown', e => {
+    if(e.key === 'Enter') {
+      nextBtn.click();
+    }
+  });
+
+  backBtn.addEventListener("click", ()=> { if(currentIndex>0) loadQuestion(currentIndex-1); });
+  restartQuiz.addEventListener("click", async ()=> {
+    // New session on retake
+    try {
+      const r = await fetch('/color/new-session', { method: 'POST' });
+      const d = await r.json();
+      currentSessionId = d && d.session_id ? String(d.session_id) : '';
+    } catch(_e){ currentSessionId = ''; }
+    resultContainer.classList.add("d-none");
+    instructions.classList.remove("d-none");
+  });
+
+
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise Session</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="/" class="back-link">← Back to Exercises</a>
+            <h1 id="exerciseName">Exercise</h1>
+        </header>
+
+        <main>
+            <!-- Exercise Instructions -->
+            <section id="instructionsSection" class="instructions-section">
+                <div class="demo-placeholder">
+                    <img class="demo-image" id="demoImage" src="" alt="Exercise Demo" />
+                    <p class="demo-label">Exercise Demonstration</p>
+                </div>
+                
+                <div class="instructions-content">
+                    <h2>How to Perform</h2>
+                    <ul id="instructionsList"></ul>
+                    
+                    <div class="benefits-box">
+                        <strong>Benefits:</strong>
+                        <p id="benefitsText"></p>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-large" onclick="startSession()">
+                        Start Exercise Session
+                    </button>
+                </div>
+            </section>
+
+            <!-- Exercise Session -->
+            <section id="sessionSection" class="session-section" style="display: none;">
+                <div class="video-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="overlay" style="display: none;"></canvas>
+                    
+                    <!-- Face positioning guide -->
+                    <div class="face-guide" id="faceGuide">
+                        <div class="guide-frame">
+                            <div class="guide-corner tl"></div>
+                            <div class="guide-corner tr"></div>
+                            <div class="guide-corner bl"></div>
+                            <div class="guide-corner br"></div>
+                            <div class="guide-text">Position your face here</div>
+                        </div>
+                    </div>
+                    
+                    <div class="session-overlay">
+                        <div class="stats-bar">
+                            <div class="stat">
+                                <span class="stat-label">Reps</span>
+                                <span class="stat-value" id="repsCount">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Accuracy</span>
+                                <span class="stat-value" id="accuracyValue">-</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Progress</span>
+                                <span class="stat-value" id="progressValue">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-box" id="feedbackBox">
+                            Position your face in front of the camera
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-tips">
+                    <h3>💡 Tips for Best Results:</h3>
+                    <ul>
+                        <li>✓ Ensure good lighting on your face</li>
+                        <li>✓ Keep your face centered in the frame</li>
+                        <li>✓ Maintain a comfortable distance (arm's length)</li>
+                        <li>✓ Follow the on-screen feedback</li>
+                        <li>✓ Move only your eyes, keep head still (for most exercises)</li>
+                    </ul>
+                </div>
+                
+                <div class="session-controls">
+                    <button class="btn btn-danger" onclick="stopSession()">
+                        Stop Exercise
+                    </button>
+                </div>
+            </section>
+
+            <!-- Session Summary -->
+            <section id="summarySection" class="summary-section" style="display: none;">
+                <div class="summary-card">
+                    <h2>Session Complete! 🎉</h2>
+                    
+                    <div class="summary-stats">
+                        <div class="summary-stat">
+                            <span class="summary-label">Exercise</span>
+                            <span class="summary-value" id="summaryExercise">-</span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="summary-label">Duration</span>
+                            <span class="summary-value" id="summaryDuration">-</span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="summary-label">Repetitions</span>
+                            <span class="summary-value" id="summaryReps">-</span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="summary-label">Average Accuracy</span>
+                            <span class="summary-value" id="summaryAccuracy">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="score-display">
+                        <span class="score-label">Session Score</span>
+                        <span class="score-value" id="summaryScore">-</span>
+                    </div>
+                    
+                    <div class="summary-actions">
+                        <button class="btn btn-secondary" onclick="window.location.href='/'">
+                            Back to Exercises
+                        </button>
+                        <button class="btn btn-primary" onclick="restartExercise()">
+                            Do Again
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

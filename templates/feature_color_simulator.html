@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% block title %}Color Vision Simulator{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4">Color Vision Deficiency Simulator</h2>
+  <p class="text-muted">Upload an image and preview how it appears under different color vision deficiencies.</p>
+  <div class="row g-4">
+    <div class="col-lg-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <!-- Controls only (drag box moved into Original panel) -->
+          <div class="mb-3">
+            <label class="form-label">Type</label>
+            <select id="typeSelect" class="form-select">
+              <option value="Protanopia">Protanopia</option>
+              <option value="Deuteranopia" selected>Deuteranopia</option>
+              <option value="Tritanopia">Tritanopia</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Severity: <span id="severityValue">1.00</span></label>
+            <input id="severity" type="range" min="0" max="1" step="0.01" value="1" class="form-range" />
+          </div>
+          <button id="downloadBtn" class="btn btn-outline-secondary w-100" disabled>Download Simulation</button>
+          <button id="clearImageBtn" class="btn btn-outline-danger w-100 mt-2">Clear Image</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-9">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-header">Original</div>
+            <div class="card-body position-relative d-flex justify-content-center align-items-center" style="min-height:400px;">
+              <style>
+                /* Drag zone overlay styling */
+                #drop-zone-sim {
+                  position: absolute;
+                  inset: 1rem;
+                  border: 2px dashed #ced4da;
+                  border-radius: .75rem;
+                  background: rgba(248,249,250,.92);
+                  cursor: pointer;
+                  text-align: center;
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: center;
+                  align-items: center;
+                  gap: .5rem;
+                  font-size: .95rem;
+                  padding: 1.25rem;
+                  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .18s ease, opacity .25s ease;
+                  z-index: 5;
+                }
+                #drop-zone-sim strong { font-weight:600; }
+                #drop-zone-sim:hover { border-color:#0d6efd; background:#fff; box-shadow:0 0 0 .25rem rgba(13,110,253,.15); transform:translateY(-2px); }
+                #drop-zone-sim.active { border-color:#0d6efd!important; background:#fff; box-shadow:0 0 0 .35rem rgba(13,110,253,.25); }
+                #drop-zone-sim input[type=file]{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+                #drop-zone-sim.hidden { pointer-events:none; opacity:0; }
+              </style>
+              
+              <div id="drop-zone-sim">
+                <strong>Drag & Drop Image</strong>
+                <span class="text-muted">or click to browse</span>
+                <input id="fileInput" type="file" accept="image/*" aria-label="Upload image for simulation" />
+              </div>
+              <canvas id="canvasOriginal" width="640" height="480" class="img-fluid"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-header">Simulation</div>
+            <div class="card-body d-flex justify-content-center align-items-center" style="min-height:400px;">
+              <canvas id="canvasSim" width="640" height="480" class="img-fluid"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='color/js/color_simulator.js') }}"></script>
+<script>
+  // Enhance file selection with drag & drop for simulator
+  (function(){
+    const dz = document.getElementById('drop-zone-sim');
+    const fileInput = document.getElementById('fileInput');
+    const clearBtn = document.getElementById('clearImageBtn');
+    if(!dz || !fileInput) return;
+
+    function setActive(a){ dz.classList.toggle('active', a); }
+
+    ['dragenter','dragover'].forEach(ev=> dz.addEventListener(ev, e=>{e.preventDefault(); e.stopPropagation(); setActive(true);}));
+    ['dragleave','drop'].forEach(ev=> dz.addEventListener(ev, e=>{e.preventDefault(); e.stopPropagation(); setActive(false);}));
+    dz.addEventListener('drop', e=>{
+      const dt = e.dataTransfer; if(dt && dt.files && dt.files[0]) {
+        fileInput.files = dt.files; // assign for upstream script
+        fileInput.dispatchEvent(new Event('change', {bubbles:true}));
+        dz.classList.add('hidden');
+      }
+    });
+    // Click fallback (the input already covers zone but some browsers ignore pointer-events on label constructs)
+    dz.addEventListener('click', e=> { if (e.target === dz) fileInput.click(); });
+
+    // Hide overlay after selection to reveal original image
+    fileInput.addEventListener('change', ()=> { if(fileInput.files && fileInput.files[0]) dz.classList.add('hidden'); });
+
+    // Clear image logic: reset input, show overlay, clear canvases and disable download
+    if(clearBtn){
+      clearBtn.addEventListener('click', ()=>{
+        fileInput.value='';
+        dz.classList.remove('hidden','active');
+        const canvasO=document.getElementById('canvasOriginal');
+        const canvasS=document.getElementById('canvasSim');
+        if(canvasO) canvasO.getContext('2d').clearRect(0,0,canvasO.width,canvasO.height);
+        if(canvasS) canvasS.getContext('2d').clearRect(0,0,canvasS.width,canvasS.height);
+        // Also inform simulator logic state.img=null if available
+        if(window && window.__CB_SIM_STATE){ window.__CB_SIM_STATE.img=null; }
+        const downloadBtn=document.getElementById('downloadBtn'); if(downloadBtn) downloadBtn.disabled=true;
+      });
+    }
+  })();
+</script>
+{% endblock %}
